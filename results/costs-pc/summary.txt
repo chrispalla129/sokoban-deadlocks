@@ -1,0 +1,21 @@
+CPU:AMD Ryzen 7 5700X 8-Core Processor
+NVIDIA GeForce RTX 4070 Ti SUPER, 615.78.08
+7.2.15-1-omarchy
+
+proof checks on test (one thread)
+boxes   rules us (p90)   ladder us (p90)   ladder tables ms (max)    search ms: median / p90 / max  ns/state
+    4     0.08 (0.10)     0.48 (0.61)           0.18 (0.79)           0.00 / 0.08 / 2.68       450
+    5     0.11 (0.14)     1.06 (1.44)           1.05 (9.20)           0.01 / 0.66 / 28.71       546
+    6     0.16 (0.21)     2.11 (2.70)           3.63 (22.60)           0.02 / 4.34 / 208       822
+    7     0.22 (0.29)     3.91 (5.12)           4.56 (26.66)           0.05 / 29.27 / 1908      1047
+    8     0.30 (0.38)     6.92 (9.30)           7.17 (29.04)           0.23 / 99.97 / 8104      1371
+
+learned checks: us per position at batch 1 (latency) / at the largest batch (throughput)
+model             params   GPU: batch 1 / largest   CPU: batch 1 / largest
+cnn32              40289       379 / 0.53 (b8192)      162 / 16.30 (b1024)
+cnn32_tta          40289       386 / 4.25 (b1024)     392 / 159.10 (b1024)
+res64             301953       570 / 2.96 (b8192)     427 / 115.96 (b1024)
+res64_tta         301953      588 / 23.61 (b1024)    1242 / 938.00 (b1024)
+res128           1193665       737 / 7.49 (b8192)    1155 / 428.51 (b1024)
+res128_tta       1193665      746 / 59.79 (b1024)   3688 / 3410.37 (b1024)
+drc+probe        1285125      658 / 21.51 (b8192)   2396 / 1030.13 (b1024)

@@ -1,0 +1,9 @@
+{
+ "arch": "cnn32",
+ "params": 40289,
+ "epochs": 12,
+ "best_epoch": 11,
+ "val4_auc": 0.9846,
+ "train_seconds": 315.5,
+ "train_positions": 198231
+}

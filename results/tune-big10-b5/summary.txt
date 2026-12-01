@@ -1,0 +1,17 @@
+200 levels, 5 boxes: median positions 95625.0, winnable 23588.0, floor 35.0 (old study's test levels: positions 20824.0, floor 29.5)
+study winnable    29973 positions, 200 levels: res64 flags  1.09% [0.78-1.47]
+study just_lost   30000 positions, 200 levels: res64 flags 99.84% [99.77-99.91]
+study rules_miss  30000 positions, 200 levels: res64 flags 99.47% [99.23-99.67]
+pulled             8000 positions, 200 levels: res64 flags  0.26% [0.16-0.38]
+walk               7726 positions, 200 levels: res64 flags  0.24% [0.13-0.40]
+winnable           7776 positions, 200 levels: res64 flags  0.17% [0.09-0.27]
+last_winnable      8000 positions, 200 levels: res64 flags  0.10% [0.04-0.17]
+just_lost          8000 positions, 200 levels: res64 flags 99.95% [99.91-99.99]
+rules_miss         7152 positions, 200 levels: res64 flags 99.65% [99.39-99.84]
+unknown            7991 positions, 200 levels: res64 flags  2.98% [2.35-3.79]
+oracle1            6024 positions, 200 levels: res64 flags  0.19% [0.10-0.33]
+oracle5            6024 positions, 200 levels: res64 flags  0.46% [0.31-0.66]
+oracle20           6024 positions, 200 levels: res64 flags  0.75% [0.46-1.11]
+oracle50           6024 positions, 200 levels: res64 flags  0.81% [0.52-1.15]
+oracle100          6024 positions, 200 levels: res64 flags  0.95% [0.57-1.39]
+exit 0 after 184 s

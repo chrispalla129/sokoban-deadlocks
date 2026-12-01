@@ -1,0 +1,6 @@
+soko/target/
+.venv/
+__pycache__/
+*.pyc
+scoring/drc_ckpt/
+data/*/train/

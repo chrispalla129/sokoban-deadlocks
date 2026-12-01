@@ -1,0 +1,17 @@
+rules done
+ladder done
+rules+ladder done
+search<=100 done
+search<=1000 done
+search<=10000 done
+search<=100000 done
+gated32_s8 done
+gated32 done
+gated32_s24 done
+gated32_s32 done
+gated32_tta done
+ladder+gated32_s8 done
+ladder+gated32 done
+ladder+gated32_s24 done
+ladder+gated32_s32 done
+ladder+gated32_tta done

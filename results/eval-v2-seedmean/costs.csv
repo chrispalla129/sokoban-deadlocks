@@ -1,0 +1,6 @@
+boxes,just_lost_expansions_median,just_lost_expansions_p90,just_lost_expansions_max,rules_miss_expansions_median,rules_miss_expansions_p90,rules_miss_expansions_max,rules_us_median,ladder_us_median,ladder_us_p90,search_ns_per_expansion,searches_timed,as_played_proved
+4,0,54,4920,38,504,4920,0.115,0.584,2.431,444.18,57,0.0804636
+5,0,155.2,44465,88.5,2263.5,44465,0.205,2.1445,8.414,562.507,93,0.0825959
+6,0,675.5,223221,486.5,14043,226852,0.264,3.35,15.1514,664.068,120,0.0599204
+7,0,5069.8,1.1055e+06,1717.5,60641,1.30323e+06,0.4075,7.631,33.6161,1527.91,117,0.0577674
+8,0,25982.9,3.63267e+06,6636,139220,3.53433e+06,0.663,17.479,63.2487,1447.68,120,0.0555756

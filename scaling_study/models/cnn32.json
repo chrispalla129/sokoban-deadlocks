@@ -1,0 +1,8 @@
+{
+ "arch": "cnn32",
+ "params": 40289,
+ "best_epoch": 10,
+ "val_auc": 0.9791,
+ "train_seconds": 852.7,
+ "trained_on": "40 four-box levels (8 more for validation)"
+}

@@ -1,0 +1,9 @@
+{
+ "arch": "tied32",
+ "params": 12545,
+ "epochs": 12,
+ "best_epoch": 12,
+ "val4_auc": 0.982,
+ "train_seconds": 625.5,
+ "train_positions": 198231
+}

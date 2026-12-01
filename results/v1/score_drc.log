@@ -1,0 +1,5 @@
+train: 198231 positions through the network (276s)
+probe fit (282s)
+train: 198231 scored (283s)
+val: 236180 scored (638s)
+test: 136988 scored (837s)

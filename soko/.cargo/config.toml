@@ -1,0 +1,3 @@
+# Fast bit ops (tzcnt, popcnt) for this machine. Binaries won't run on older CPUs.
+[build]
+rustflags = ["-C", "target-cpu=native"]

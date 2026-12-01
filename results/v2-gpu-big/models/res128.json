@@ -1,0 +1,12 @@
+{
+ "arch": "res128",
+ "params": 1193665,
+ "epochs": 30,
+ "best_epoch": 28,
+ "val4_auc": 0.9999,
+ "lr": "adam 1e-3, cosine decay to 0 over all epochs",
+ "train_steps": null,
+ "train_seconds": 1930.5,
+ "train_positions": 1980081,
+ "device": "cuda:0"
+}

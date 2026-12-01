@@ -1,0 +1,4 @@
+size,boxes,floor_median,solution_pushes_median,ladder_k,ladder_table_states_median,ladder_table_ms_median,pushes_off_path_winnable,pushes_off_path_rules,pushes_off_path_ladder,pushes_off_path_unknown,just_lost_by_rules,ladder_us_median,searched,search_proved,search_s_median
+10,4,28,74,3,1174.5,3,0.662772,0.22921,0.0605879,0.0474309,0.78625,0.965,120,120,0.000408321
+25,30,210,896.5,3,988493,36016.9,0.671126,0.104642,0.0197322,0.2045,0.82625,24.125,120,1,14.2209
+50,120,840,3592,2,282880,31154.2,0.74739,0.0764198,0.0111652,0.165025,0.873125,57.051,120,1,353.607

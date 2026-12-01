@@ -1,0 +1,15 @@
+set            net               winnable last_winnable     as_played     just_lost    rules_miss   (winnable groups: % flagged; deadlocked: % caught)
+study 4-box    res64                1.29%         0.73%         0.97%        99.53%        98.70%
+study 4-box    res64_seed1          1.13%         0.60%         0.72%        99.53%        98.64%
+study 4-box    res64_seed2          1.41%         0.96%         0.43%        99.57%        98.56%
+study 4-box    cnn32                0.87%         0.75%         0.40%        97.48%        94.29%
+study 4-box    cnn32_seed1          1.11%         0.96%         0.36%        97.71%        93.75%
+study 4-box    gated32              1.11%         0.77%         0.61%        98.89%        96.32%
+study 4-box    rows: winnable 4970, last_winnable 5319, as_played 3020, just_lost 5319, rules_miss 5005
+big-gen 10x10  res64                0.15%         0.23%         0.00%        99.67%        99.19%
+big-gen 10x10  res64_seed1          0.21%         0.21%         0.26%        99.72%        99.34%
+big-gen 10x10  res64_seed2          0.52%         0.51%         0.18%        99.77%        99.46%
+big-gen 10x10  cnn32                0.48%         0.54%         0.26%        98.86%        96.50%
+big-gen 10x10  cnn32_seed1          0.55%         0.33%         0.26%        99.00%        96.78%
+big-gen 10x10  gated32              0.91%         0.49%         0.09%        99.46%        97.89%
+big-gen 10x10  rows: winnable 3299, last_winnable 4282, as_played 1285, just_lost 4282, rules_miss 3319

@@ -1,0 +1,5 @@
+test  200 levels: winnable 27961, last_winnable 29089, just_lost 29089, rules_miss 28661, as_played 22188
+val   360 levels: winnable 48478, last_winnable 51266, just_lost 51266, rules_miss 50206, as_played 34964
+train 20000 levels: winnable 393519, last_winnable 398310, just_lost 398310, rules_miss 390664, rules_catch 399278
+400.0 s
+sample wall 472s

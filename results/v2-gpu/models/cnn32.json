@@ -1,0 +1,12 @@
+{
+ "arch": "cnn32",
+ "params": 40289,
+ "epochs": 30,
+ "best_epoch": 26,
+ "val4_auc": 0.9979,
+ "lr": "adam 1e-3, cosine decay to 0 over all epochs",
+ "train_steps": null,
+ "train_seconds": 224.9,
+ "train_positions": 1980081,
+ "device": "cuda:0"
+}

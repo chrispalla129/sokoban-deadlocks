@@ -1,0 +1,71 @@
+cnn32          cuda:0     batch     1:     0.379 ms/batch     378.63 us/position
+cnn32          cuda:0     batch    64:     0.378 ms/batch       5.91 us/position
+cnn32          cuda:0     batch  1024:     0.826 ms/batch       0.81 us/position
+cnn32          cuda:0     batch  8192:     4.373 ms/batch       0.53 us/position
+cnn32_tta      cuda:0     batch     1:     0.386 ms/batch     386.14 us/position
+cnn32_tta      cuda:0     batch    64:     0.620 ms/batch       9.68 us/position
+cnn32_tta      cuda:0     batch  1024:     4.351 ms/batch       4.25 us/position
+res64          cuda:0     batch     1:     0.570 ms/batch     569.72 us/position
+res64          cuda:0     batch    64:     0.777 ms/batch      12.13 us/position
+res64          cuda:0     batch  1024:     3.630 ms/batch       3.55 us/position
+res64          cuda:0     batch  8192:    24.230 ms/batch       2.96 us/position
+res64_tta      cuda:0     batch     1:     0.588 ms/batch     588.33 us/position
+res64_tta      cuda:0     batch    64:     2.152 ms/batch      33.62 us/position
+res64_tta      cuda:0     batch  1024:    24.178 ms/batch      23.61 us/position
+res128         cuda:0     batch     1:     0.737 ms/batch     736.89 us/position
+res128         cuda:0     batch    64:     1.139 ms/batch      17.79 us/position
+res128         cuda:0     batch  1024:     8.491 ms/batch       8.29 us/position
+W1128 20:34:50.034930   18504 bfc_allocator.cc:603] Garbage collection: deallocate free memory regions (i.e., allocations) so that we can re-allocate a larger region to avoid OOM due to memory fragmentation. If you see this message frequently, you are running near the threshold of the available device memory and re-allocation may incur great performance overhead. You may try smaller batch sizes to observe the performance impact. Set TF_ENABLE_GPU_GARBAGE_COLLECTION=false if you'd like to disable this feature.
+res128         cuda:0     batch  8192:    61.379 ms/batch       7.49 us/position
+res128_tta     cuda:0     batch     1:     0.746 ms/batch     745.82 us/position
+res128_tta     cuda:0     batch    64:     4.530 ms/batch      70.79 us/position
+res128_tta     cuda:0     batch  1024:    61.227 ms/batch      59.79 us/position
+drc+probe      cuda:0     batch     1:     0.658 ms/batch     658.27 us/position
+drc+probe      cuda:0     batch    64:     1.748 ms/batch      27.32 us/position
+drc+probe      cuda:0     batch  1024:    23.415 ms/batch      22.87 us/position
+E1128 20:35:05.832107   18516 slow_operation_alarm.cc:74] Constant folding an instruction is taking > 1s:
+
+  %reduce_max.147 = f32[8192,32]{1,0} reduce(%broadcast.7, %constant.40), dimensions={1,2}, to_apply=%region_0.1, metadata={op_name="jit(drc_fn)/reduce_max" stack_frame_id=5}
+
+This isn't necessarily a bug; constant-folding is inherently a trade-off between compilation time and speed at runtime. XLA has some guards that attempt to keep constant folding from taking too long, but fundamentally you'll always be able to come up with an input program that takes a long time.
+
+If you'd like to file a bug, run with envvar XLA_FLAGS=--xla_dump_to=/tmp/foo and attach the results.
+E1128 20:35:09.485830   18470 slow_operation_alarm.cc:141] The operation took 4.653798693s
+Constant folding an instruction is taking > 1s:
+
+  %reduce_max.147 = f32[8192,32]{1,0} reduce(%broadcast.7, %constant.40), dimensions={1,2}, to_apply=%region_0.1, metadata={op_name="jit(drc_fn)/reduce_max" stack_frame_id=5}
+
+This isn't necessarily a bug; constant-folding is inherently a trade-off between compilation time and speed at runtime. XLA has some guards that attempt to keep constant folding from taking too long, but fundamentally you'll always be able to come up with an input program that takes a long time.
+
+If you'd like to file a bug, run with envvar XLA_FLAGS=--xla_dump_to=/tmp/foo and attach the results.
+E1128 20:35:11.491017   18516 slow_operation_alarm.cc:74] Constant folding an instruction is taking > 2s:
+
+  %reduce_max.148 = f32[8192,32]{1,0} reduce(%broadcast.7, %constant.40), dimensions={1,2}, to_apply=%region_2.3, metadata={op_name="jit(drc_fn)/reduce_max" stack_frame_id=5}
+
+This isn't necessarily a bug; constant-folding is inherently a trade-off between compilation time and speed at runtime. XLA has some guards that attempt to keep constant folding from taking too long, but fundamentally you'll always be able to come up with an input program that takes a long time.
+
+If you'd like to file a bug, run with envvar XLA_FLAGS=--xla_dump_to=/tmp/foo and attach the results.
+E1128 20:35:14.145523   18470 slow_operation_alarm.cc:141] The operation took 4.654579684s
+Constant folding an instruction is taking > 2s:
+
+  %reduce_max.148 = f32[8192,32]{1,0} reduce(%broadcast.7, %constant.40), dimensions={1,2}, to_apply=%region_2.3, metadata={op_name="jit(drc_fn)/reduce_max" stack_frame_id=5}
+
+This isn't necessarily a bug; constant-folding is inherently a trade-off between compilation time and speed at runtime. XLA has some guards that attempt to keep constant folding from taking too long, but fundamentally you'll always be able to come up with an input program that takes a long time.
+
+If you'd like to file a bug, run with envvar XLA_FLAGS=--xla_dump_to=/tmp/foo and attach the results.
+E1128 20:35:18.148291   18516 slow_operation_alarm.cc:74] Constant folding an instruction is taking > 4s:
+
+  %reduce_max.149 = f32[8192,32]{1,0} reduce(%broadcast.7, %constant.40), dimensions={1,2}, to_apply=%region_4.5, metadata={op_name="jit(drc_fn)/reduce_max" stack_frame_id=5}
+
+This isn't necessarily a bug; constant-folding is inherently a trade-off between compilation time and speed at runtime. XLA has some guards that attempt to keep constant folding from taking too long, but fundamentally you'll always be able to come up with an input program that takes a long time.
+
+If you'd like to file a bug, run with envvar XLA_FLAGS=--xla_dump_to=/tmp/foo and attach the results.
+E1128 20:35:18.822811   18470 slow_operation_alarm.cc:141] The operation took 4.674599331s
+Constant folding an instruction is taking > 4s:
+
+  %reduce_max.149 = f32[8192,32]{1,0} reduce(%broadcast.7, %constant.40), dimensions={1,2}, to_apply=%region_4.5, metadata={op_name="jit(drc_fn)/reduce_max" stack_frame_id=5}
+
+This isn't necessarily a bug; constant-folding is inherently a trade-off between compilation time and speed at runtime. XLA has some guards that attempt to keep constant folding from taking too long, but fundamentally you'll always be able to come up with an input program that takes a long time.
+
+If you'd like to file a bug, run with envvar XLA_FLAGS=--xla_dump_to=/tmp/foo and attach the results.
+drc+probe      cuda:0     batch  8192:   176.244 ms/batch      21.51 us/position

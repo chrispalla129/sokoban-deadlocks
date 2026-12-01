@@ -1,0 +1,5 @@
+10x10, 4 boxes: 40 levels, 0 failed to generate, 4861 positions (0.0 s)
+10x10, 4 boxes: 40 levels, 0 failed to generate, 5249 positions (0.0 s)
+25x25, 30 boxes: 40 levels, 0 failed to generate, 9600 positions (46.9 s)
+25x25, 30 boxes: 40 levels, 0 failed to generate, 9600 positions (206.4 s)
+50x50, 120 boxes: 40 levels, 0 failed to generate, 9600 positions (123.5 s)

@@ -1,0 +1,6 @@
+# Python 3.12 or newer. Pinned to the versions this was tested with.
+jumanji==1.1.2
+jax==0.12.0
+jaxlib==0.12.0
+# Window backend for matplotlib (works on X11 and Wayland). Not needed if tkinter already works.
+PyQt6

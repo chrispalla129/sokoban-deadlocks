@@ -1,0 +1,8 @@
+{
+ "arch": "tied32",
+ "params": 12545,
+ "best_epoch": 12,
+ "val_auc": 0.9794,
+ "train_seconds": 1254.3,
+ "trained_on": "40 four-box levels (8 more for validation)"
+}

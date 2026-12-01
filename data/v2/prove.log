@@ -1,0 +1,3 @@
+val   360 levels, 236180 positions: 104025 deadlocked, ladder flags 100174, 768 searches timed (285.6 s)
+test  200 levels, 136988 positions: 59261 deadlocked, ladder flags 56477, 507 searches timed (121.7 s)
+prove wall 467s, exit 0

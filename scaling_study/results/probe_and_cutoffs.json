@@ -1,0 +1,44 @@
+{
+ "method": "Score every check the same way: AUC, plus false alarms and catches at a cutoff fixed in advance.\n\n1. Probe. FAR AI's DRC(3,3) value is not a deadlock probability, so we also read the network through a logistic-regression\n   probe on its internal state (dense layer + pooled ConvLSTM states, after 2 thinking ticks), trained on the same\n   4-box training levels and labels as the tiny nets. Every learned check then outputs P(deadlocked).\n2. Cutoffs. For every learned check, one cutoff is chosen on the 8 held-out 4-box validation levels so that at most 1%\n   of their winnable positions are flagged. It is then frozen and applied unchanged to every test level at every box\n   count, so the false-alarm rate on bigger levels shows whether a fixed alarm transfers.\n3. Metrics on the scaling-study positions (exact labels from full maps):\n   AUC (per level): chance that a random deadlocked position scores higher than a random winnable one (ties count\n       half); median over levels per box count, and pooled over all levels of a box count.\n   False alarms: share of winnable positions flagged at the frozen cutoff.\n   Catches: share of deadlocked positions flagged (just-lost positions; deadlocks the classic rules miss).\n   Proof checks flag only what they prove, so their false-alarm rate is 0 by construction; their catch rate is the\n   share they prove.\n\nusage: python3 -I probe_eval.py <scripts_dir> <drc_model> <models_dir> <levels_dir> <train4.npz> <scale_all.jsonl> <out_dir>\n",
+ "probe": {
+  "features": "DRC dense layer (256) + pooled ConvLSTM max/mean (192), after 2 ticks; standardized",
+  "model": "logistic regression, class-balanced, C=1",
+  "train_positions": 40000,
+  "train_levels": 40,
+  "validation_positions": 15493,
+  "validation_levels": 8
+ },
+ "max_false_alarm_on_validation": 0.01,
+ "cutoffs": {
+  "drc_probe": {
+   "cutoff": 0.999518872307373,
+   "val_false_alarms": 0.010206621857107294,
+   "val_catch": 0.9769954688044615,
+   "val_auc": 0.996497761821426
+  },
+  "drc": {
+   "cutoff": -1.0749332894815673,
+   "val_false_alarms": 0.010206621857107294,
+   "val_catch": 0.9881491808992681,
+   "val_auc": 0.998639365825253
+  },
+  "tied32": {
+   "cutoff": 0.9466649303899536,
+   "val_false_alarms": 0.010206621857107294,
+   "val_catch": 0.8663297316138027,
+   "val_auc": 0.9794454519841735
+  },
+  "cnn32": {
+   "cutoff": 0.9953191886411438,
+   "val_false_alarms": 0.010206621857107294,
+   "val_catch": 0.8429766469153015,
+   "val_auc": 0.9791398277432449
+  },
+  "heuristic": {
+   "cutoff": 16.000000001,
+   "val_false_alarms": 0.004480955937266617,
+   "val_catch": 0.6209480655280586,
+   "val_auc": 0.8330279694012195
+  }
+ }
+}

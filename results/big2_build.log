@@ -1,0 +1,8 @@
+10x10, 4 boxes: 40 levels, 0 failed to generate, 10232 positions (0.1 s)
+10x10, 4 boxes: 40 levels, 0 failed to generate, 10428 positions (0.1 s)
+25x25, 30 boxes: 40 levels, 0 failed to generate, 11188 positions (127.1 s)
+25x25, 30 boxes: 40 levels, 0 failed to generate, 11180 positions (239.2 s)
+50x50, 120 boxes: 40 levels, 0 failed to generate, 11192 positions (552.1 s)
+50x50, 120 boxes: 40 levels, 0 failed to generate, 11185 positions (3605.5 s)
+build ok Mon Nov 30 20:29:50 EST 2026
+scoring exit 0 Mon Nov 30 20:31:44 EST 2026

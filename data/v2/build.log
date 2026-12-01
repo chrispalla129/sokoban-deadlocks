@@ -1,0 +1,12 @@
+test  4 boxes: 40 kept, 0 over the cap, 0 duplicates, 2 seeds failed to generate (seeds 304000000..=304000041, 0.2 s)
+test  5 boxes: 40 kept, 0 over the cap, 0 duplicates, 2 seeds failed to generate (seeds 305000000..=305000041, 0.7 s)
+test  6 boxes: 40 kept, 0 over the cap, 0 duplicates, 2 seeds failed to generate (seeds 306000000..=306000041, 4.5 s)
+test  7 boxes: 40 kept, 0 over the cap, 0 duplicates, 2 seeds failed to generate (seeds 307000000..=307000041, 33.1 s)
+test  8 boxes: 40 kept, 1 over the cap, 0 duplicates, 1 seeds failed to generate (seeds 308000000..=308000041, 336.2 s)
+val   4 boxes: 200 kept, 0 over the cap, 0 duplicates, 2 seeds failed to generate (seeds 204000000..=204000201, 0.6 s)
+val   5 boxes: 40 kept, 0 over the cap, 0 duplicates, 1 seeds failed to generate (seeds 205000000..=205000040, 0.8 s)
+val   6 boxes: 40 kept, 0 over the cap, 0 duplicates, 1 seeds failed to generate (seeds 206000000..=206000040, 3.9 s)
+val   7 boxes: 40 kept, 0 over the cap, 0 duplicates, 3 seeds failed to generate (seeds 207000000..=207000042, 47.2 s)
+val   8 boxes: 40 kept, 0 over the cap, 0 duplicates, 2 seeds failed to generate (seeds 208000000..=208000041, 307.9 s)
+train 4 boxes: 20000 kept, 0 over the cap, 5 duplicates, 332 seeds failed to generate (seeds 104000000..=104020336, 83.3 s)
+build wall 818s
