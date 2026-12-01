@@ -1,0 +1,3 @@
+# wasm SIMD (every current browser has it): the res64 convs auto-vectorize to 4 lanes
+[target.wasm32-unknown-unknown]
+rustflags = ["-C", "target-feature=+simd128"]

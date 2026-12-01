@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sokoban Deadlock Warnings</title>
+<style>
+  :root {
+    --bg: #f4f1ea; --panel: #ffffff; --text: #23262d; --muted: #6b6f78; --line: #ddd8cc;
+    --ok: #2f7d4f; --lost: #c0392b; --warn: #b7791f; --accent: #3b6fd8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #16181d; --panel: #1f2229; --text: #e6e6e6; --muted: #9aa0aa; --line: #2e323b;
+      --ok: #5cc98a; --lost: #ff6b5e; --warn: #f0b44c; --accent: #7aa2ff; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.45 system-ui, sans-serif; }
+  main { max-width: 980px; margin: 0 auto; padding: 20px 16px 40px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 16px; }
+  .wrap { display: flex; gap: 20px; flex-wrap: wrap; align-items: flex-start; }
+  .board { flex: 0 1 auto; min-width: 0; max-width: 100%; }
+  canvas { max-width: 100%; height: auto; display: block; border-radius: 10px; outline: 4px solid transparent; touch-action: manipulation; }
+  canvas.lost { outline-color: var(--lost); }
+  canvas.warn { outline-color: var(--warn); }
+  canvas.won { outline-color: var(--ok); }
+  .side { flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+  #banner { font-weight: 600; min-height: 1.45em; }
+  #banner.lost { color: var(--lost); } #banner.warn { color: var(--warn); } #banner.won { color: var(--ok); }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  select, button { font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 5px 10px; }
+  button { cursor: pointer; } button:hover { border-color: var(--accent); }
+  select { min-width: 0; max-width: 100%; }
+  table { width: 100%; border-collapse: collapse; }
+  td { padding: 6px 4px; border-top: 1px solid var(--line); vertical-align: top; }
+  tr:first-child td { border-top: 0; }
+  td.name { width: 52%; } td.name b { display: block; } td.name span, td.ms { color: var(--muted); font-size: 13px; }
+  td.ms { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .v-lost { color: var(--lost); font-weight: 600; } .v-warn { color: var(--warn); font-weight: 600; }
+  .v-ok { color: var(--ok); } .v-wait { color: var(--muted); }
+  .keys { color: var(--muted); font-size: 13px; }
+  kbd { border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 0 4px; font-size: 12px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Sokoban deadlock warnings</h1>
+  <p class="sub">Push every box onto a goal. After each push, three proofs and one neural net check whether the level can still be won.</p>
+  <div class="wrap">
+    <div class="board"><canvas id="board" width="520" height="520" aria-label="Sokoban board; play with the arrow keys"></canvas></div>
+    <div class="side">
+      <div class="card">
+        <div id="banner" aria-live="polite">Loading…</div>
+        <div id="info" class="keys"></div>
+      </div>
+      <div class="card">
+        <table aria-live="polite">
+          <tr><td class="name"><b>Quick rules</b><span>proof: dead square, frozen 2×2, no box-goal matching</span></td><td id="v-rules"></td><td class="ms" id="t-rules"></td></tr>
+          <tr><td class="name"><b>Ladder</b><span id="ladder-desc">proof: some small group of boxes can't be solved alone</span></td><td id="v-ladder"></td><td class="ms" id="t-ladder"></td></tr>
+          <tr><td class="name"><b>res64 net</b><span>guess: a residual CNN, alarm above p = 0.162</span></td><td id="v-res64"></td><td class="ms" id="t-res64"></td></tr>
+          <tr><td class="name"><b>Full search</b><span>exact: every reachable push, up to 2M states</span></td><td id="v-search"></td><td class="ms" id="t-search"></td></tr>
+        </table>
+      </div>
+      <div class="card row">
+        <select id="set" aria-label="Level set"></select>
+        <button id="prev" aria-label="Previous level">‹</button>
+        <select id="level" aria-label="Level"></select>
+        <button id="next" aria-label="Next level">›</button>
+      </div>
+      <div class="row">
+        <button id="undo">Undo</button>
+        <button id="restart">Restart</button>
+        <span class="keys"><kbd>←↑↓→</kbd>/<kbd>WASD</kbd> move · <kbd>U</kbd> undo · <kbd>R</kbd> restart · <kbd>N</kbd>/<kbd>P</kbd> next/previous level · or tap beside the player</span>
+      </div>
+    </div>
+  </div>
+</main>
+<script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+[package]
+name = "web"
+version = "0.1.0"
+edition = "2024"
+
+# cdylib for the browser (build.sh), rlib so tests/res64.rs can call the net natively
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+soko = { path = "../soko" }
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+strip = true
+
+# tests/res64.rs scores ~137k positions
+[profile.test]
+opt-level = 3

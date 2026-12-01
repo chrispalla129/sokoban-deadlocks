@@ -18,6 +18,7 @@ catches 95% of just-lost positions at 8 boxes with zero false alarms, and ladder
 | `soko/` | Rust crate: generator, exact mapper, sampler, proof checks (rules, ladder, search), big-board generator. `cargo test` checks it against the pilot. |
 | `scoring/` | Python: nets (`nets.py`), training (`train_nets.py`), FAR AI DRC scoring (`drc.py`, `score_drc.py`), evaluation (`evaluate.py`, `evaluate_big.py`), timing, big-board checks. |
 | `scaling_study/` | The original Python pilot (76 levels). The Rust tests use its levels and results as a regression baseline. |
+| `web/` | The game in the browser, with live deadlock warnings (rules, ladder, res64, full search): `soko` compiled to WebAssembly. Play it at https://chrispalla129.github.io/sokoban-deadlocks/; build locally with `web/build.sh`, then serve `web/site/`. |
 | `sokoban_game/` | Play Sokoban levels in Jumanji's viewer (`play_sokoban.py`). |
 | `data/v2/` | The 10×10 validation and test splits (levels, sampled positions, proofs) and the full manifest. Training data is not included; rebuild it (below). |
 | `results/` | Trained weights (`*/models/`), each net's per-position scores on validation and test (`*/val`, `*/test`), and every evaluation output (`eval-*/evaluation.csv`, `costs-pc/`, `tune-big10*/`). |
