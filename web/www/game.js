@@ -6,9 +6,16 @@ const CUT = 0.161902; // results/eval-v2-seedmean/evaluation.csv: res64, mode fi
 const CUT_LOGIT = Math.log(CUT) - Math.log1p(-CUT); // the net outputs a logit, as in scoring/tune_big10.py
 const BUDGET = 2_000_000; // states the full search may expand
 const KEYS = { ArrowUp: 0, w: 0, ArrowDown: 1, s: 1, ArrowLeft: 2, a: 2, ArrowRight: 3, d: 3 };
-const T = 52; // tile size in CSS pixels
+const T = 48; // tile size in CSS pixels: 3x the 16-pixel sprites
 const $ = (id) => document.getElementById(id);
 const canvas = $('board'), ctx = canvas.getContext('2d');
+// gym-sokoban's sprites as shipped in Jumanji (see SPRITES-LICENSE.txt); redraw as each one arrives
+const SPRITES = Object.fromEntries(['wall', 'floor', 'box', 'box_on_target', 'box_target', 'agent', 'agent_on_target'].map((n) => {
+  const im = new Image();
+  im.onload = () => ex && draw();
+  im.src = `sprite-${n}.png`;
+  return [n, im];
+}));
 
 let ex, module, worker, searching = false, seq = 0;
 let sets = [], levels = [], cur = 0, levelText = '', boxesKey = '', freshLevel = false;
@@ -126,79 +133,26 @@ function banner() {
 // ---- drawing ----
 
 const cells = () => Array.from({ length: 100 }, (_, i) => ex.cell(i));
-/** Wall with no floor around it: left undrawn, so the page shows through. */
-function rock(f, r, c) {
-  const wall = (r, c) => r < 0 || r > 9 || c < 0 || c > 9 || f[r * 10 + c] & 1;
-  return [-1, 0, 1].every((dr) => [-1, 0, 1].every((dc) => wall(r + dr, c + dc)));
-}
 
-/** Sizes the canvas to the level's drawn cells. */
+/** Sizes the canvas to the whole 10x10 board, walls and all, as Jumanji draws it. */
 function frame() {
-  const f = cells(), shown = [...Array(100).keys()].filter((i) => !rock(f, Math.floor(i / 10), i % 10));
-  const rs = shown.map((i) => Math.floor(i / 10)), cs = shown.map((i) => i % 10);
-  const r0 = Math.min(...rs), c0 = Math.min(...cs), dpr = Math.min(devicePixelRatio || 1, 3);
-  view = { r0, c0, rows: Math.max(...rs) - r0 + 1, cols: Math.max(...cs) - c0 + 1 };
-  canvas.width = view.cols * T * dpr;
-  canvas.height = view.rows * T * dpr;
-  canvas.style.width = `${view.cols * T}px`;
-  ctx.setTransform(dpr, 0, 0, dpr, -c0 * T * dpr, -r0 * T * dpr);
+  const dpr = Math.min(devicePixelRatio || 1, 3);
+  view = { r0: 0, c0: 0, rows: 10, cols: 10 };
+  canvas.width = canvas.height = 10 * T * dpr;
+  canvas.style.width = `${10 * T}px`;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 }
 
 function draw() {
   const f = cells();
+  ctx.imageSmoothingEnabled = false; // crisp pixel art (resizing the canvas resets this)
   ctx.clearRect(0, 0, 10 * T, 10 * T);
   for (let i = 0; i < 100; i++) {
-    const r = Math.floor(i / 10), c = i % 10, x = c * T, y = r * T, cx = x + T / 2, cy = y + T / 2;
-    if (f[i] & 1) {
-      if (rock(f, r, c)) continue;
-      ctx.fillStyle = '#4a4f5c';
-      ctx.fillRect(x, y, T, T);
-      ctx.strokeStyle = '#363a44';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      for (let k = 0; k < 3; k++) {
-        ctx.moveTo(x, y + k * T / 3); ctx.lineTo(x + T, y + k * T / 3);
-        const bx = x + ((k + r) % 2 ? T * 0.25 : T * 0.75);
-        ctx.moveTo(bx, y + k * T / 3); ctx.lineTo(bx, y + (k + 1) * T / 3);
-      }
-      ctx.stroke();
-      continue;
-    }
-    ctx.fillStyle = '#e9e1d0';
-    ctx.fillRect(x, y, T, T);
-    ctx.strokeStyle = '#d9cfba';
-    ctx.lineWidth = 1;
-    ctx.strokeRect(x + 0.5, y + 0.5, T - 1, T - 1);
-    if (f[i] & 2) {
-      ctx.strokeStyle = '#d0603a';
-      ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.arc(cx, cy, T * 0.2, 0, 2 * Math.PI); ctx.stroke();
-      ctx.fillStyle = '#d0603a';
-      ctx.beginPath(); ctx.arc(cx, cy, T * 0.06, 0, 2 * Math.PI); ctx.fill();
-    }
-    if (f[i] & 4) {
-      const onGoal = f[i] & 2, dark = onGoal ? '#2f6b3e' : '#8a5a24', m = 5;
-      ctx.fillStyle = onGoal ? '#5aa469' : '#c98d45';
-      ctx.strokeStyle = dark;
-      ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.roundRect(x + m, y + m, T - 2 * m, T - 2 * m, 5); ctx.fill(); ctx.stroke();
-      ctx.beginPath();
-      ctx.moveTo(x + 2 * m, y + 2 * m); ctx.lineTo(x + T - 2 * m, y + T - 2 * m);
-      ctx.moveTo(x + T - 2 * m, y + 2 * m); ctx.lineTo(x + 2 * m, y + T - 2 * m);
-      ctx.stroke();
-    }
-    if (f[i] & 8) {
-      ctx.fillStyle = '#3b6fd8';
-      ctx.strokeStyle = '#24479a';
-      ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.arc(cx, cy, T * 0.3, 0, 2 * Math.PI); ctx.fill(); ctx.stroke();
-      for (const dx of [-6, 6]) {
-        ctx.fillStyle = '#fff';
-        ctx.beginPath(); ctx.arc(cx + dx, cy - 4, 4, 0, 2 * Math.PI); ctx.fill();
-        ctx.fillStyle = '#1b1f2a';
-        ctx.beginPath(); ctx.arc(cx + dx, cy - 3, 2, 0, 2 * Math.PI); ctx.fill();
-      }
-    }
+    const v = f[i], goal = v & 2; // bits: 1 wall, 2 goal, 4 box, 8 player
+    const name = v & 1 ? 'wall' : v & 4 ? (goal ? 'box_on_target' : 'box')
+      : v & 8 ? (goal ? 'agent_on_target' : 'agent') : goal ? 'box_target' : 'floor';
+    const im = SPRITES[name];
+    if (im.complete && im.naturalWidth) ctx.drawImage(im, (i % 10) * T, Math.floor(i / 10) * T, T, T);
   }
 }
 

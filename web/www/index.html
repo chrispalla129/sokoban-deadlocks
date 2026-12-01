@@ -20,7 +20,7 @@
   .sub { color: var(--muted); margin: 0 0 16px; }
   .wrap { display: flex; gap: 20px; flex-wrap: wrap; align-items: flex-start; }
   .board { flex: 0 1 auto; min-width: 0; max-width: 100%; }
-  canvas { max-width: 100%; height: auto; display: block; border-radius: 10px; outline: 4px solid transparent; touch-action: manipulation; }
+  canvas { max-width: 100%; height: auto; display: block; border-radius: 10px; outline: 4px solid transparent; touch-action: manipulation; image-rendering: pixelated; }
   canvas.lost { outline-color: var(--lost); }
   canvas.warn { outline-color: var(--warn); }
   canvas.won { outline-color: var(--ok); }
@@ -48,7 +48,7 @@
   <h1>Sokoban deadlock warnings</h1>
   <p class="sub">Push every box onto a goal. After each push, three proofs and one neural net check whether the level can still be won.</p>
   <div class="wrap">
-    <div class="board"><canvas id="board" width="520" height="520" aria-label="Sokoban board; play with the arrow keys"></canvas></div>
+    <div class="board"><canvas id="board" width="480" height="480" aria-label="Sokoban board; play with the arrow keys"></canvas></div>
     <div class="side">
       <div class="card">
         <div id="banner" aria-live="polite">Loading…</div>
@@ -75,6 +75,7 @@
       </div>
     </div>
   </div>
+  <p class="keys">Art: the Sokoban sprites from <a href="https://github.com/mpSchrader/gym-sokoban">gym-sokoban</a> (MIT), as shipped in <a href="https://github.com/instadeepai/jumanji">Jumanji</a> (<a href="SPRITES-LICENSE.txt">license</a>).</p>
 </main>
 <script src="game.js"></script>
 </body>
